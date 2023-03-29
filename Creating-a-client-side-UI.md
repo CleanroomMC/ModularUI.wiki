@@ -72,4 +72,31 @@ Your screen should look like this, when you take a diamond and right click. The 
 You may notice the purple text in the bottom left corner or a border on widgets when you hover them. That's the debug mode. Its enabled by default in a dev environment and can be disabled via the config file or by pressing `CTRL + SHIFT + ALT + C` while in a ModularUI screen.
 ![grafik](https://user-images.githubusercontent.com/45517902/228584027-eaf4f49b-1967-4aa1-9cd3-416e5610f113.png)
 
+## 3. Adding a button
+Now let's add a button, that greets the player with a message. For that we will use the `ButtonWidget`. Here we do need to set a size since the text on the button is not a widget, but a `IDrawable`, which doesnt size itself. It uses the size of its widget. We don't need to set a background since its set by the current Theme. We center the button in the panel using `.align(Alignment.Center)` and set a size with `.size(60, 16)`. We could also use `.width(60).height(16)`. It's the same thing.
+```java
+public ModularPanel buildUI(GuiContext context) {
+    ModularPanel panel = ModularPanel.defaultPanel(context);
+    panel.child(IKey.str("My first screen").asWidget()
+                        .top(7).left(7))
+                .child(new ButtonWidget<>()
+                        .align(Alignment.Center)
+                        .size(60, 16)
+                        .overlay(IKey.str("Say Hello"))
+                        .onMousePressed(button -> {
+                            EntityPlayer player = Minecraft.getMinecraft().player;
+                            player.sendMessage(new TextComponentString("Hello " + player.getName()));
+                            return true;
+                        }));
+    return panel;
+}
+```
+Let's see what it looks like.
+![grafik](https://user-images.githubusercontent.com/45517902/228590064-108ae148-acc8-45ca-9d96-e91cbe0f2e4a.png)
+
+Pressing the button greets the player in the chat.
+![grafik](https://user-images.githubusercontent.com/45517902/228590312-24f6bd17-dd05-44ee-96bd-6ae7d00e59cc.png)
+
+
+
 
