@@ -22,3 +22,11 @@ To understand how it works we have to diffirentiate between server and client. T
 * `GuiContext` is a helper class which is instanciated for every `ModularScreen`. It keeps track of pressed buttons, dragged, focused or hovered elements and viewports.
 * `IWidget` is the base interface for all widgets.
 Furthermore `GuiSyncHandler` and `ModularContainer` also exist on client side.
+
+# Development tools
+I highly recommend to use Intellij as an IDE with the [Single Hotswap](https://plugins.jetbrains.com/plugin/14832-single-hotswap) plugin. It allows to hot reload the current class, while the game is running. Perfect for GUI development.
+
+# Where do I start?
+For beginners you can start reading [this](https://github.com/CleanroomMC/ModularUI/wiki/Creating-a-client-side-UI).
+You can find test examples [here](https://github.com/CleanroomMC/ModularUI/blob/master/src/main/java/com/cleanroommc/modularui/test/TestGui.java) and [here](https://github.com/CleanroomMC/ModularUI/blob/master/src/main/java/com/cleanroommc/modularui/test/TestTile.java).
+You can also check out [InventoryBogoSorter](https://github.com/CleanroomMC/InventoryBogoSorter) where i use ModularUI for the [config UI](https://github.com/CleanroomMC/InventoryBogoSorter/blob/master/src/main/java/com/cleanroommc/bogosorter/common/config/ConfigGui.java).
