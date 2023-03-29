@@ -97,6 +97,5 @@ Let's see what it looks like.
 Pressing the button greets the player in the chat.
 ![grafik](https://user-images.githubusercontent.com/45517902/228590312-24f6bd17-dd05-44ee-96bd-6ae7d00e59cc.png)
 
-
-
+Simple, right?
 
