@@ -51,4 +51,25 @@ public ModularPanel buildUI(GuiContext context) {
 }
 ```
 
+## 2. Opening the screen
+We want to open the screen when the player right clicks with a diamond. We use a forge event for that and simply check for client side and a diamond.
+Then we open the screen with `GuiManager.openClientUI()`. You need to pass a player instance and create a screen instance from your earlier created class.
+Now let's boot up minecraft and test it.
+
+```java
+@Mod.EventBusSubscriber
+public class EventHandler {
+
+    @SubscribeEvent
+    public static void onItemUse(PlayerInteractEvent.RightClickItem event) {
+        if (event.getEntityPlayer().getEntityWorld().isRemote && event.getItemStack().getItem() == Items.DIAMOND) {
+            GuiManager.openClientUI(Minecraft.getMinecraft().player, new TutorialGui());
+        }
+    }
+}
+```
+Your screen should look like this, when you take a diamond and right click. The blurry background comes from the Blur mod. It is not required, but it makes things look nicer in my opinion.
+You may notice the purple text in the bottom left corner or a border on widgets when you hover them. That's the debug mode. Its enabled by default in a dev environment and can be disabled via the config file or by pressing `CTRL + SHIFT + ALT + C` while in a ModularUI screen.
+![grafik](https://user-images.githubusercontent.com/45517902/228584027-eaf4f49b-1967-4aa1-9cd3-416e5610f113.png)
+
 
