@@ -1,4 +1,4 @@
-Here we want to create a UI that only exist on the client side.
+Here we want to create a UI that only exist on the client side and doesn't sync any data.
 
 ## 1. Creating the screen
 First we need a new screen class which extends `ModularScreen`. Intellij immidiatly asks us to add a constructor and to override `buildUI()`.
