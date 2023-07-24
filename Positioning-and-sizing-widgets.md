@@ -29,9 +29,12 @@ Additionally there are the methods `width()` and `height()` to specify the size.
 If you want to automatically calculate the size of a parent widget by using `coverChildren`, but that might not always as expected. \
 If no size is specified `getDefaultWidth()` or `getDefaultHeight()` is called on the widget. 
 
+![grafik](https://github.com/CleanroomMC/ModularUI/assets/45517902/ab173431-1509-414c-8db4-4545c985a9bd)
+
 ## Combining size and postion
 You can combine postion and size calls, but there are restrictions. A dimension (x and y) has three components: start, end and size. For x that would be left, right and width. You don't need to specify any components, but you must not specify more than two components. Doing it anyways will result in a crash. It doesn't matter which components you specify. Combining any components works pretty much as expected. For example doing `.left(5).right(5)` will leave 5 pixels on the left and right side. The width will be calculated automatically. \
 
 ## Margin and padding
 There are also methods for margin and padding, but you usually won't need them.
+
 
