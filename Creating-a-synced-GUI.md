@@ -70,3 +70,52 @@ public class TestTile extends TileEntity implements IGuiHolder {
     }
 }
 ```
+Our GUI now looks like this. We have a correctly positioned player inventory at the bottom.
+![grafik](https://github.com/CleanroomMC/ModularUI/assets/45517902/affc34c2-e89a-4f5a-9010-8ac352145cc9)
+For synced GUI's JEI is enabled by default. You can change that by overriding `createScreen()` in your tile entity.
+```java
+@SideOnly(Side.CLIENT)
+@Override
+public ModularScreen createScreen(GuiCreationContext guiCreationContext, ModularPanel mainPanel) {
+    ModularScreen screen = IGuiHolder.super.createScreen(guiCreationContext, mainPanel);
+    screen.context.disableJei();
+    return screen;
+}
+```
+
+## Syncing custom values
+Now let's add a progress bar to the GUI. For that we first make the tile ticking. Inside `update()` we upadte the progress variable, but only on server side to simulate a working machine (and to showcase syncing). Once the progress reaches 100 ticks it's reset to 0. 100 ticks equals 5 seconds.
+```java
+private int progress = 0;
+
+@Override
+public void update() {
+    if (getWorld().isRemote && this.progress++ == 100) {
+        this.progress = 0;
+    }
+}
+```
+Now add a progress widget to the panel.
+```java
+@Override
+public ModularPanel buildUI(GuiCreationContext guiCreationContext, GuiSyncManager guiSyncManager, boolean isClient) {
+    ModularPanel panel = ModularPanel.defaultPanel("tutorial_gui");
+    panel.bindPlayerInventory()
+            .child(new ProgressWidget()
+                    .size(20)
+                    .leftRel(0.5f).topRelAnchor(0.25f, 0.5f)
+                    .texture(GuiTextures.PROGRESS_ARROW, 20)
+                    .value(new DoubleSyncValue(() -> this.progress / 100.0, val -> this.progress = (int) (val * 100))));
+    return panel;
+}
+```
+The whole syncing information is in this line:
+```java
+.value(new DoubleSyncValue(() -> this.progress / 100.0, val -> this.progress = (int) (val * 100))));
+```
+`value()` accepts an instance of `IDoubleValue`. If we want the value to be synced we need to use `DoubleSyncValue`. The constructor needs to arguments. A getter as `DoubleSupplier` and a setter as `DoubleConsumer`. The progress widget wants a double value between 0 and 1 so we need to divide by the maximum value (100). The getter is called on server side on compared by a cached value to figure out if it needs to be synced.
+On client side the setter is called to update our progress field on client side. But since only the widget needs that value and nothing else we could also pass in `null` for the second argument (the DoubleSyncValue caches it's own progress value based on the passed getter).
+
+## Result
+The progress bar takes 5 seconds to fill up and then restarts as expected.
+![grafik](https://github.com/CleanroomMC/ModularUI/assets/45517902/62dfbe81-0093-471a-a7f2-36c7d1808a4e)
