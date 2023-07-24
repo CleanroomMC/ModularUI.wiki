@@ -1,3 +1,5 @@
+**Requires at least version 2.1.0**
+
 For synced GUI's you need to consider a lot more things. You can't just open a screen and everyone is happy.
 
 First you need to decide how you want to open the GUI. Through a right click on a block or by right clicking an item?
