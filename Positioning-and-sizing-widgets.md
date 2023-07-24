@@ -8,14 +8,14 @@ new Widget().top(5);
 ```
 This leaves 5 pixels between the top border of the widget and it's relative. I'm saying relative and not parent here because you can set the relative to any area (or widget) which is in a layer above it with `.relative(<Area or Widget>)`. Passing null will make it relative to the whole screen. <br>
 You can also have a relative distance to the relatives top by passing a float value (usually between 0 and 1). \
-Lets take a look at all overloads for `top()`.
+Lets take a look at all variatioms for `top()`.
 
 ```java
 top(int y)     // for distance in pixels
-top(float y)   // this and all following is relative distance
-top(float y, int offset)
-top(float y, float anchor)
-top(float y, int offset, float anchor)
+topRel(float y)   // this and all following is relative distance
+topRelOffset(float y, int offset)
+topRelAnchor(float y, float anchor)
+topRel(float y, int offset, float anchor)
 top(float y, int offset, float anchor, Unit.Measure measure) // you wont need thos
 ```
 The `offset` paramter will first calculate the relative distance and then add the offset in pixels. \
@@ -25,7 +25,7 @@ You will also find two `pos(x, y)` methods in `IPositioned`. They both simply ca
 By default widgets are positioned at `top(0).left(0)`.
 
 ## Sizing
-Additionally there are the methods `width()` and `height()` to specify the size. Both of those also accept a int for pixels or a float for relative size. `size(w, h)` also exists. \
+Additionally there are the methods `width()` and `height()` to specify the size. For relative size there is `widthRel(float width)` and `heightRel(float height)`. `size(w, h)` and `sizeRel(float w, float h)` also exists. \
 If you want to automatically calculate the size of a parent widget by using `coverChildren`, but that might not always as expected. \
 If no size is specified `getDefaultWidth()` or `getDefaultHeight()` is called on the widget. 
 
