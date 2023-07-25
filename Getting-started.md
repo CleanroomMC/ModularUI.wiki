@@ -4,6 +4,7 @@ I also recommend to download the sources jar provided by cf.
 api 'curse.maven:modularui-624243:4635659'
 ```
 
+# Creating a GUI
 This mod might overwhelm you and you don't know where to start. This page aims to help you figure that out.
 
 First you need to think about what you want. Does your GUI need to be client side only or does it need to be on server side too?
